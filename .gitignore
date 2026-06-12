@@ -1,0 +1,15 @@
+# IDE / editor configs
+.idea/
+.vscode/
+
+# Claude Code local config
+.claude/
+
+# Maven build output
+**/target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Java
+*.class
+HELP.md

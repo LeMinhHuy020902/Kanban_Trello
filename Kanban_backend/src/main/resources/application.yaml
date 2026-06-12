@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: Kanban_backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/kanban}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:bon123}
+  jpa:
+    hibernate:
+      # Flyway giữ schema; validate dễ chạy trước migration (Boot 4 + servlet) và báo thiếu bảng dù Flyway sẽ tạo sau.
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+
+logging:
+  level:
+    org.flywaydb: INFO
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-use-at-least-256-bits-for-hs256-secret-key-material}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+server:
+  port: ${SERVER_PORT:8080}
